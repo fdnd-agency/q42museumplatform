@@ -7,25 +7,26 @@
 <style>
     h1 {
         max-width: 400px;
-        font-size: var(--heading-display);
+        font-size: clamp(1.75rem, 8cqw, var(--heading-display));
     }
 
 	p {
+		display: none;
 		max-width: 400px;
 
-		@media (max-width: 48rem) {
-			display: none;
-		}
-
 		&.mobile-link {
+			display: block;
 			text-transform: uppercase;
 			font-family: Inter, Arial, Helvetica, sans-serif;
 			font-weight: 700;
 			color: var(--color-accent);
-			display: none;
-			
-			@media (max-width: 48rem) {
-				display: block;
+		}
+
+		@container hero (width > 40rem) {
+			display: block;
+
+			&.mobile-link {
+				display: none;
 			}
 		}
 	}

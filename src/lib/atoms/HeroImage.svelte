@@ -8,13 +8,12 @@
 
 <style>
 	picture {
-		width: 500px;
-		min-width: 200px;
-		height: 400px;
-		
-		@media (max-width: 48rem) {
-			width: 75vw;
-			height: 200px;
+		width: 100%;
+		max-width: 500px;
+		height: 200px;
+
+		@container hero (width > 40rem) {
+			height: 400px;
 		}
 	}
 

@@ -16,7 +16,7 @@
             border-bottom: 2px solid var(--color-primary);
         }
 
-        @media (max-width: 48rem) {
+        @container header (width <= 40rem) {
             display: none;
         }
     }
