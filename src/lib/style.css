@@ -150,3 +150,12 @@ header {
     background-color: var(--color-primary);
     border-bottom: 2px solid var(--color-border);
 }
+
+.visually-hidden {
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+}

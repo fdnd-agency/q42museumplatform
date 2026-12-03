@@ -3,7 +3,10 @@
 </script>
 
 <article>
-    <h2>{era.title}</h2>
+    <h2>
+        <span class="visually-hidden">{era.start_year}: </span>
+        {era.title}
+    </h2>
     <p>{era.summary}</p>
     <p>{era.content_blocks[0].text}</p>
     <blockquote>{era.content_blocks[1].text}</blockquote>
@@ -50,6 +53,7 @@
         font-family: larken;
         font-style: italic;
     }
+
     img {
         object-fit: cover;
         max-inline-size: 100%;

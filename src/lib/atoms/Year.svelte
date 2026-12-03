@@ -2,10 +2,10 @@
     let { year } = $props();
 </script>
 
-<h3><time>{year}</time></h3>
+<p aria-hidden="true"><time>{year}</time></p>
 
 <style>
-    h3 {
+    p {
         font-size: var(--heading-year);
         background-color: transparent;
         font-family: larken;
