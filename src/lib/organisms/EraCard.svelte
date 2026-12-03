@@ -1,4 +1,6 @@
 <script>
+    import LineReveal from '$lib/atoms/LineReveal.svelte';
+
     let { era } = $props();
 </script>
 
@@ -7,7 +9,7 @@
     <p>{era.summary}</p>
     <p>{era.content_blocks[0].text}</p>
     <blockquote>{era.content_blocks[1].text}</blockquote>
-    <picture>
+    <LineReveal><picture>
         <source
             srcset={`https://fdnd-agency.directus.app/assets/${era.cover}?width=500&height=400&format=avif`}
             type="image/avif"
@@ -22,7 +24,7 @@
             height="400"
             alt=""
         />
-    </picture>
+    </picture></LineReveal>
 </article>
 
 <style>
@@ -46,6 +48,7 @@
         color: var(--color-text);
     }
     img {
+        display: block;
         object-fit: cover;
         max-inline-size: 100%;
         block-size: auto;
