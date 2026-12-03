@@ -96,8 +96,8 @@
         --_text-color: var(--color-text);
         --_muted-color: var(--color-text-muted);
         --_feedback-background: var(--color-quiz-answer-selected-inner-dark);
-        --_correct-color: var(--color-correct-dark);
-        --_incorrect-color: var(--color-incorrect-dark);
+        --_correct-color: var(--color-correct-light);
+        --_incorrect-color: var(--color-incorrect-light);
         --_button-background: var(--color-text);
         --_button-color: var(--color-primary);
         --_button-active-background: var(--color-accent);
