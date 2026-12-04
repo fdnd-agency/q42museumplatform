@@ -3,7 +3,7 @@
 	import Image from '../atoms/HeroImage.svelte';
 </script>
 
-<section>
+<section data-pixelate>
 	<div class="hero-layout">
 		<HeroText />
 		<Image />

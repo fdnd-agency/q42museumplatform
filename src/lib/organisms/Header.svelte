@@ -4,7 +4,7 @@
 	import Score from '../molecules/Score.svelte';
 </script>
 
-<header>
+<header data-pixelate>
 	<Logo />
 	<div>
 		<NavLink />
