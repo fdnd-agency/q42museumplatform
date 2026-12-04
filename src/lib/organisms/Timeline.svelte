@@ -71,4 +71,21 @@
             --_line-color: hsl(var(--text-h), var(--text-s), 67%);
         }
     }
+
+@media (max-width: 48rem) {
+    ol {
+        grid-template-columns: 3.5rem 1fr;
+        margin: 0;
+    }
+
+    .timeline {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .era,
+    .quiz {
+        grid-column: 2;
+    }
+}
 </style>
