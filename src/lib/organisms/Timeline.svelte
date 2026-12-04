@@ -2,6 +2,7 @@
     import Year from "$lib/atoms/Year.svelte";
     import EraCard from "$lib/organisms/EraCard.svelte";
     import { QuizQuestion } from "$lib/index.js";
+    import { QuizToggle } from "$lib/index.js";
     let { eras, checkedAnswer } = $props();
 </script>
 
@@ -18,6 +19,7 @@
                 <!-- Toont de vraag alleen als dit tijdvak er een heeft -->
                 {#if era.question}
                     <div class="quiz">
+                        <QuizToggle>
                         <QuizQuestion
                             question={era.question}
                             number={index + 1}
@@ -27,6 +29,7 @@
                                 ? checkedAnswer.chosenKey
                                 : ""}
                         />
+                        </QuizToggle>
                     </div>
                 {/if}
             </li>
