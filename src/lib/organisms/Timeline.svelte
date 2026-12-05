@@ -67,8 +67,8 @@
     }
 
     @media (prefers-color-scheme: light) {
-        ol {
-            --_line-color: hsl(var(--text-h), var(--text-s), 67%);
+        .timeline {
+            background-color: var(--color-primary);
         }
     }
 </style>
