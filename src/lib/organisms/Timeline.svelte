@@ -35,6 +35,14 @@
 </main>
 
 <style>
+    ol {
+        --_line-color: var(--color-border);
+        display: grid;
+        grid-template-columns: 1fr 5rem 1fr;
+        margin: var(--spacing-l);
+        list-style: none;
+    }
+
     li {
         display: grid;
         grid-template-columns: subgrid;
@@ -44,21 +52,14 @@
         border-top: 1px solid var(--_line-color);
     }
 
-    ol {
-        --_line-color: var(--color-border);
-        display: grid;
-        grid-template-columns: 1fr 5rem 1fr;
-        margin: var(--spacing-l);
-        list-style: none;
+    .era {
+        grid-column: 1;
+        width: 100%;
     }
 
     .timeline {
         grid-column: 2;
         background-color: var(--color-text);
-    }
-    .era {
-        grid-column: 1;
-        width: 100%;
     }
 
     .quiz {
