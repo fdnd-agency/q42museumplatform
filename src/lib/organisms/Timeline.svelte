@@ -15,13 +15,13 @@
                 <div class="timeline">
                     <Year year={era.start_year} />
                 </div>
-                <!-- Toont de vraag alleen als dit tijdvak er een heeft -->
+                <!-- Shows the question only if this era has one -->
                 {#if era.question}
                     <div class="quiz">
                         <QuizQuestion
                             question={era.question}
                             number={index + 1}
-                            // Geeft het gecontroleerde antwoord alleen door aan de vraag waar het bij hoort
+                            // Passes the checked answer only to the question it belongs to
                             checkedKey={checkedAnswer?.questionId ===
                             era.question.id
                                 ? checkedAnswer.chosenKey

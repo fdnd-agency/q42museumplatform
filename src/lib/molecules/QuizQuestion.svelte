@@ -2,47 +2,47 @@
     import { AnswerOption } from "$lib/index.js";
     import { tick } from "svelte";
 
-    // Krijgt één vraag binnen, met de antwoorden en de uitleg, het nummer van de vraag, en de letter die zonder javascript is gecontroleerd
+    // Receives one question with its answers and explanation, the question number, and the letter that was checked without JavaScript
     let { question, number, checkedKey = "" } = $props();
 
-    // Houdt bij welke letter er gekozen is, begint met de letter van de server en verandert als je met javascript op Controleer klikt
+    // Keeps track of the chosen letter, starts with the letter from the server and changes when you click Controleer with JavaScript
     let chosenKey = $derived(checkedKey);
 
-    // Onthoudt het output element om er later naartoe te kunnen scrollen
+    // Remembers the output element so it can scroll to it later
     let output;
 
-    // Zoekt de letter van het goede antwoord, alleen dat antwoord heeft is_correct
+    // Finds the letter of the correct answer, only that answer has is_correct
     const correctKey = $derived(
         question.options.find((option) => option.is_correct).key,
     );
-    // Houdt bij of er al op Controleer is geklikt, dat is zo zodra chosenKey niet meer leeg is
+    // Keeps track of whether Controleer has been clicked, which is true as soon as chosenKey is no longer empty
     const isAnswered = $derived(chosenKey !== "");
-    // Houdt bij of het antwoord goed is, dat is zo als chosenKey gelijk is aan correctKey
+    // Keeps track of whether the answer is correct, which is true when chosenKey equals correctKey
     const isCorrect = $derived(chosenKey === correctKey);
 
-    // Kiest de status rechtsboven in de card
+    // Picks the status in the top right of the card
     const status = $derived.by(() => {
         if (!isAnswered) return "Nog niet beantwoord";
         if (isCorrect) return "Goed beantwoord";
         return "Fout, probeer het nog eens";
     });
 
-    // Onthoudt welk antwoord is aangevinkt als je op Controleer klikt
+    // Remembers which answer is checked when you click Controleer
     const checkAnswer = async (event) => {
-        // Voorkomt dat de pagina ververst
+        // Prevents the page from reloading
         event.preventDefault();
 
         chosenKey = new FormData(event.currentTarget).get(
             `question-${question.id}`,
         );
 
-        // wacht tot de uitleg op het scherm staat
+        // Waits until the explanation is on the screen
         await tick();
-        // scrollt naar de output
+        // Scrolls to the output
         output.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
-    // Geeft per antwoord terug of het goed of fout is, alleen voor de letter die je hebt gecontroleerd
+    // Returns for each answer whether it is correct or incorrect, only for the letter you checked
     const getResult = (key) => {
         if (key !== chosenKey) return "";
         if (isCorrect) return "correct";
@@ -92,7 +92,7 @@
 
 <style>
     form {
-        /*kleuren voor dark mode */
+        /* Colors for dark mode */
         --_text-color: var(--color-text);
         --_muted-color: var(--color-text-muted);
         --_feedback-background: var(--color-quiz-answer-selected-inner-dark);
@@ -180,7 +180,7 @@
         }
     }
 
-    /*kleuren voor light mode */
+    /* Colors for light mode */
     @media (prefers-color-scheme: light) {
         form {
             --_text-color: var(--color-primary);
