@@ -1,56 +1,53 @@
 <script>
     import { AnswerOption } from "$lib/index.js";
-    import {tick} from "svelte";
+    import { tick } from "svelte";
 
-    // Krijgt één vraag binnen, met de antwoorden en de uitleg, het nummer van de vraag, en de letter die zonder javascript is gecontroleerd
+    // Receives one question with its answers and explanation, the question number, and the letter that was checked without JavaScript
     let { question, number, checkedKey = "" } = $props();
 
-    // Houdt bij welke letter er gekozen is, begint met de letter van de server en verandert als je met javascript op Controleer klikt
+    // Keeps track of the chosen letter, starts with the letter from the server and changes when you click Controleer with JavaScript
     let chosenKey = $derived(checkedKey);
 
-    // Onthoudt het output element om er later naartoe te kunnen scrollen
+    // Remembers the output element so it can scroll to it later
     let output;
 
-    // Zoekt de letter van het goede antwoord, alleen dat antwoord heeft is_correct
+    // Finds the letter of the correct answer, only that answer has is_correct
     const correctKey = $derived(
         question.options.find((option) => option.is_correct).key,
     );
-    // Houdt bij of er al op Controleer is geklikt, dat is zo zodra chosenKey niet meer leeg is
+    // Keeps track of whether Controleer has been clicked, which is true as soon as chosenKey is no longer empty
     const isAnswered = $derived(chosenKey !== "");
-    // Houdt bij of het antwoord goed is, dat is zo als chosenKey gelijk is aan correctKey
+    // Keeps track of whether the answer is correct, which is true when chosenKey equals correctKey
     const isCorrect = $derived(chosenKey === correctKey);
 
-    // Kiest de status rechtsboven in de card
+    // Picks the status in the top right of the card
     const status = $derived.by(() => {
         if (!isAnswered) return "Nog niet beantwoord";
         if (isCorrect) return "Goed beantwoord";
         return "Fout, probeer het nog eens";
     });
 
-    // Onthoudt welk antwoord is aangevinkt als je op Controleer klikt
+    // Remembers which answer is checked when you click Controleer
     const checkAnswer = async (event) => {
-        // Voorkomt dat de pagina ververst
+        // Prevents the page from reloading
         event.preventDefault();
-         
-        
 
         chosenKey = new FormData(event.currentTarget).get(
             `question-${question.id}`,
         );
-        
-        // wacht tot de uitleg op het scherm staat
+
+        // Waits until the explanation is on the screen
         await tick();
-        // scrollt naar de output 
+        // Scrolls to the output
         output.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
-    // Geeft per antwoord terug of het goed of fout is, alleen voor de letter die je hebt gecontroleerd
+    // Returns for each answer whether it is correct or incorrect, only for the letter you checked
     const getResult = (key) => {
         if (key !== chosenKey) return "";
         if (isCorrect) return "correct";
         return "incorrect";
     };
-
 </script>
 
 <form method="POST" action="?/checkAnswer" onsubmit={checkAnswer}>
@@ -72,7 +69,9 @@
         {/each}
     </fieldset>
 
-    <button type="submit" name="questionId" value={question.id}>Controleer</button>
+    <button type="submit" name="questionId" value={question.id}
+        >Controleer</button
+    >
 
     <output bind:this={output}>
         {#if isAnswered}
@@ -93,24 +92,23 @@
 
 <style>
     form {
-        /*kleuren voor dark mode */
-        --_card-background: var(--color-quiz-card-dark);
-        --_text-color: var(--color-primary);
+        /* Colors for dark mode */
+        --_text-color: var(--color-text);
+        --_muted-color: var(--color-text-muted);
         --_feedback-background: var(--color-quiz-answer-selected-inner-dark);
-        --_correct-color: var(--color-correct-dark);
-        --_incorrect-color: var(--color-incorrect-dark);
-        --_button-background: var(--color-border);
-        --_button-color: var(--color-white);
-        --_button-hover-background: var(--color-button-hover);
-        --_button-active-background: var(--color-white);
+        --_correct-color: var(--color-correct-light);
+        --_incorrect-color: var(--color-incorrect-light);
+        --_button-background: var(--color-text);
+        --_button-color: var(--color-primary);
+        --_button-active-background: var(--color-accent);
+        --_focus-color: var(--color-accent);
 
-        background: var(--_card-background);
         color: var(--_text-color);
-        padding: 1.5rem;
         font-size: 1rem;
-        line-height: 1.6;
+        line-height: 1.5;
         font-family: inter;
-        margin: 1rem;
+        margin: var(--spacing-s);
+        padding-inline: var(--spacing-m);
     }
 
     header {
@@ -119,6 +117,7 @@
         gap: 1rem;
         margin-bottom: 1rem;
         font-weight: 700;
+        color: var(--_muted-color);
     }
 
     legend {
@@ -142,7 +141,6 @@
     }
 
     output p {
-        background: var(--_feedback-background);
         border: 3px solid;
         padding: 1rem;
     }
@@ -156,7 +154,7 @@
     }
 
     button {
-        margin-top: 1rem;
+        margin-block: 1rem;
         padding: 0.75rem 2rem;
         background: var(--_button-background);
         color: var(--_button-color);
@@ -166,8 +164,8 @@
         border: 3px solid var(--_button-background);
 
         &:hover {
-            background: var(--_button-hover-background);
-            border-color: var(--_button-hover-background);
+            background: transparent;
+            color: var(--_text-color);
         }
 
         &:active {
@@ -177,23 +175,22 @@
         }
 
         &:focus-visible {
-            outline: 3px solid var(--color-accent);
+            outline: 3px solid var(--_focus-color);
             outline-offset: 2px;
         }
     }
 
-    /*kleuren voor light mode */
+    /* Colors for light mode */
     @media (prefers-color-scheme: light) {
         form {
-            --_card-background: var(--color-quiz-card-light);
-            --_text-color: var(--color-quiz-answer-border-light);
+            --_text-color: var(--color-primary);
+            --_muted-color: var(--color-border);
             --_feedback-background: var(--color-primary);
             --_correct-color: var(--color-correct-light);
             --_incorrect-color: var(--color-incorrect-light);
-            --_button-background: var(--color-quiz-answer-border-light);
-            --_button-color: var(--color-primary);
-            --_button-hover-background: var(--color-white);
-            --_button-active-background: var(--color-accent);
+            --_button-background: var(--color-primary);
+            --_button-color: var(--color-text);
+            --_focus-color: var(--color-primary);
         }
     }
 </style>
