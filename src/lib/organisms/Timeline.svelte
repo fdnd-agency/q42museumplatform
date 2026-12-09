@@ -19,8 +19,7 @@
                 <!-- Toont de vraag alleen als dit tijdvak er een heeft -->
                 {#if era.question}
                     <div class="quiz">
-                        <QuizToggle>
-                        <QuizQuestion
+                        <QuizToggle open={checkedAnswer?.questionId === era.question.id}>                        <QuizQuestion
                             question={era.question}
                             number={index + 1}
                             // Geeft het gecontroleerde antwoord alleen door aan de vraag waar het bij hoort

@@ -1,8 +1,8 @@
 <script>
-    let { children } = $props();
+    let { open = false, children } = $props();
 </script>
 
-<details>
+<details {open}>
     <summary>Test jezelf</summary>
     {@render children()}
 </details>
