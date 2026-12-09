@@ -91,4 +91,9 @@
         grid-column: 2;
     }
 }
+    @media (prefers-color-scheme: light) {
+        .timeline {
+            background-color: var(--color-primary);
+        }
+    }
 </style>
