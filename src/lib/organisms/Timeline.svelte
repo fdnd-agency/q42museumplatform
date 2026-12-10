@@ -9,7 +9,8 @@
 <main>
     <ol>
         {#each eras as era, index}
-            <li>
+            <!-- id: de RadialTimeline (spike #63) linkt naar elk tijdperk -->
+            <li id="era-{era.id}">
                 <div class="era">
                     <EraCard {era} />
                 </div>
@@ -22,6 +23,7 @@
                         <QuizToggle open={checkedAnswer?.questionId === era.question.id}>                        <QuizQuestion
                             question={era.question}
                             number={index + 1}
+                            anchor="era-{era.id}"
                             // Geeft het gecontroleerde antwoord alleen door aan de vraag waar het bij hoort
                             checkedKey={checkedAnswer?.questionId ===
                             era.question.id
@@ -44,6 +46,13 @@
         list-style: none;
         color: var(--color-text);
         border-top: 1px solid var(--_line-color);
+        scroll-margin-block-start: var(--spacing-l);
+    }
+
+    /* Het tijdperk waar je vanuit de RadialTimeline naartoe springt */
+    li:target .era {
+        outline: 2px solid var(--color-accent);
+        outline-offset: var(--spacing-xs);
     }
 
     ol {
@@ -77,7 +86,7 @@
 
 @media (max-width: 48rem) {
     ol {
-        grid-template-columns: 3.5rem 1fr;
+        grid-template-columns: 3.5rem minmax(0, 1fr);
         margin: 0;
     }
 
