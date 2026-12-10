@@ -10,6 +10,8 @@
 	picture {
 		width: 400px;
 		min-width: 200px;
+		/* Houdt het vak binnen het scherm: op mobiel is de foto verborgen, maar het vak bleef 400px breed */
+		max-inline-size: 100%;
 		height: 300px;
 	}
 

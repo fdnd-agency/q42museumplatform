@@ -49,7 +49,8 @@
     ol {
         --_line-color: var(--color-border);
         display: grid;
-        grid-template-columns: 1fr 5rem 1fr;
+        /* minmax(0, 1fr): lange woorden of de foto mogen de kolom niet breder maken dan het scherm */
+        grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr);
         margin: var(--spacing-l);
         list-style: none;
     }

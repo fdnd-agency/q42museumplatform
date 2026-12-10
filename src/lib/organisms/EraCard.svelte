@@ -33,6 +33,9 @@
         font-size: var(--heading-h2);
         color: var(--color-text);
         font-family: larken;
+        /* Lange woorden zoals "elektriseermachine" afbreken op een smal scherm (werkt met lang="nl") */
+        overflow-wrap: break-word;
+        hyphens: auto;
     }
 
     p {
