@@ -3,7 +3,8 @@
     import { tick } from "svelte";
 
     // Krijgt één vraag binnen, met de antwoorden en de uitleg, het nummer van de vraag, en de letter die zonder javascript is gecontroleerd
-    let { question, number, checkedKey = "" } = $props();
+    // anchor: het id waar de pagina naartoe springt na Controleer zonder javascript
+    let { question, number, checkedKey = "", anchor = "" } = $props();
 
     // Houdt bij welke letter er gekozen is, begint met de letter van de server en verandert als je met javascript op Controleer klikt
     let chosenKey = $derived(checkedKey);
@@ -19,6 +20,13 @@
     const isAnswered = $derived(chosenKey !== "");
     // Houdt bij of het antwoord goed is, dat is zo als chosenKey gelijk is aan correctKey
     const isCorrect = $derived(chosenKey === correctKey);
+
+    // Status voor CSS buiten deze component, bijvoorbeeld het vinkje op de schijf van RadialTimeline
+    const answerState = $derived.by(() => {
+        if (!isAnswered) return "open";
+        if (isCorrect) return "correct";
+        return "incorrect";
+    });
 
     // Kiest de status rechtsboven in de card
     const status = $derived.by(() => {
@@ -38,8 +46,9 @@
 
         // wacht tot de uitleg op het scherm staat
         await tick();
-        // scrollt naar de output
-        output.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        // scrollt naar de output, zonder animatie als iemand liever geen beweging ziet
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        output.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     };
 
     // Geeft per antwoord terug of het goed of fout is, alleen voor de letter die je hebt gecontroleerd
@@ -50,7 +59,12 @@
     };
 </script>
 
-<form method="POST" action="?/checkAnswer" onsubmit={checkAnswer}>
+<form
+    method="POST"
+    action={anchor ? `?/checkAnswer#${anchor}` : "?/checkAnswer"}
+    onsubmit={checkAnswer}
+    data-status={answerState}
+>
     <header>
         <p>Vraag {number}</p>
         <p>{status}</p>
@@ -118,6 +132,8 @@
         margin-bottom: 1rem;
         font-weight: 700;
         color: var(--_muted-color);
+        /* De globale header-regel in style.css is voor de site-header. Zonder dit is de tekst in light mode donker op donker. */
+        background-color: transparent;
     }
 
     legend {
