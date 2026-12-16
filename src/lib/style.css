@@ -18,6 +18,9 @@
     --border-h: 195;
     --border-s: 25%;
     --border-l: 30%;
+    --border-light-h: 39;
+    --border-light-s: 51%;
+    --border-light-l: 67%;
     --button-hover-l: 16%;
     --neutral-h: 0;
     --neutral-s: 0%;
@@ -50,6 +53,7 @@
 
     --color-border-button: hsl(var(--border-button-h), var(--border-button-s), var(--border-button-l));
     --color-border: hsl(var(--border-h), var(--border-s), var(--border-l));
+    --color-border-light: hsl(var(--border-light-h), var(--border-light-s), var(--border-light-l));
     --color-button-hover: hsl(var(--border-h), var(--border-s), var(--button-hover-l));
 
     --color-white: hsl(var(--neutral-h), var(--neutral-s), var(--white-l));
@@ -119,14 +123,6 @@
     font-family: "Larken";
     src: url("assets/fonts/LarkenBold.woff2") format("woff2");
     font-weight: 700;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "LarkenItalic";
-    src: url("assets/fonts/LarkenRegular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: italic;
     font-display: swap;
 }
 
