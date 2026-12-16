@@ -92,6 +92,8 @@
         .era,
         .quiz {
             grid-column: 2;
+            max-width: 40rem;
+            margin-inline: auto;
         }
     }
     @media (prefers-color-scheme: light) {

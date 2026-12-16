@@ -59,6 +59,22 @@
         max-inline-size: 100%;
         block-size: auto;
     }
+
+    @media (max-width: 56rem) {
+    article {
+        max-width: none;
+    }
+
+    p,
+    blockquote {
+        margin-inline: 0;
+    }
+
+    img {
+        width: 100%;
+    }
+}
+
     @media (prefers-color-scheme: light) {
         h2,
         p,
