@@ -89,7 +89,7 @@
 
     /* Keeps the quiz open on desktop and hides the button, only in browsers that support ::details-content */
     @supports selector(::details-content) {
-        @media (width > 48rem) {
+        @media (width > 56rem) {
             details::details-content {
                 content-visibility: visible;
             }

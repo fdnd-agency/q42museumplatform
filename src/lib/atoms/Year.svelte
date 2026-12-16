@@ -11,7 +11,7 @@
         font-family: larken;
     }
 
-    @media (max-width: 48rem) {
+    @media (max-width: 56rem) {
         p {
             font-size: var(--heading-h3);
         }

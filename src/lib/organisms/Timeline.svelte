@@ -78,7 +78,7 @@
         }
     }
 
-    @media (max-width: 48rem) {
+    @media (max-width: 56rem) {
         ol {
             grid-template-columns: 3.5rem minmax(0, 1fr);
             margin: 0;
