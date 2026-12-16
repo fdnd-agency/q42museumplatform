@@ -12,19 +12,26 @@ export async function load() {
     const { data: eras } = await res.json();
     const { data: questions } = await questionsResponse.json();
 
-    console.log(eras)
+    // Goes through each era and makes a new list
+    const erasWithQuestion = eras.map((era) => {
+        // Searches all questions for the one that belongs to this era
+        const question = questions.find((quizQuestion) => quizQuestion.exhibit_section_id === era.id)
 
-    return { eras, questions }
+        // Returns the era with its question
+        return { ...era, question }
+    })
+
+    return { eras: erasWithQuestion }
 }
 
 export const actions = {
-    // Krijgt het antwoord binnen als je zonder JavaScript op Controleer klikt
+    // Receives the answer when you click Controleer without JavaScript
     checkAnswer: async ({ request }) => {
         const formData = await request.formData();
         const questionId = Number(formData.get("questionId"));
         const chosenKey = formData.get(`question-${questionId}`);
 
-        // Stuurt terug welk antwoord er bij welke vraag is gekozen
+        // Sends back which answer was chosen for which question
         return { questionId, chosenKey };
     }
 };
