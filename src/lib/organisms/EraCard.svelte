@@ -35,35 +35,71 @@
         font-family: larken;
     }
 
-    p {
-        line-height: 1.4;
-        font-size: var(--body-body);
-        color: var(--color-text);
-        margin: 1lh;
-        font-family: inter;
-    }
-    article {
-        margin: var(--spacing-s);
-        max-width: 75ch;
-    }
-    blockquote {
-        margin: var(--spacing-m);
-        font-size: var(--heading-quote);
-        color: var(--color-text);
-        font-family: larken;
-        font-style: italic;
-    }
+  p,
+  details {
+    line-height: 1.4;
+    font-size: var(--body-body);
+    color: var(--color-text);
+    margin: 1lh;
+    font-family: inter;
+  }
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
 
-    img {
-        object-fit: cover;
-        max-inline-size: 100%;
-        block-size: auto;
+  details > summary::after {
+    content: "";
+    flex: none;
+    width: var(--marker-size, 0.75em);
+    height: var(--marker-size, 0.75em);
+    background:
+      linear-gradient(currentColor, currentColor) center / 100%
+        var(--marker-weight, 1px) no-repeat,
+      linear-gradient(currentColor, currentColor) center /
+        var(--marker-weight, 1px) 100% no-repeat;
+    transition: transform 150ms;
+  }
+
+  details[open] > summary::after {
+    transform: rotate(180deg);
+    background: linear-gradient(currentColor, currentColor) center / 100%
+      var(--marker-weight, 1px) no-repeat;
+  }
+
+  article {
+    margin: var(--spacing-s);
+    max-width: 75ch;
+    padding-inline: var(--spacing-m);
+  }
+
+  blockquote {
+    margin: var(--spacing-m);
+    font-size: var(--heading-quote);
+    color: var(--color-text);
+    font-family: larken;
+    font-style: italic;
+  }
+
+  img {
+    object-fit: cover;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  @media (prefers-color-scheme: light) {
+    h2,
+    summary,
+    p,
+    blockquote {
+      color: var(--color-primary);
     }
-    @media (prefers-color-scheme: light) {
-        h2,
-        p,
-        blockquote {
-            color: var(--color-primary);
-        }
-    }
+  }
 </style>
