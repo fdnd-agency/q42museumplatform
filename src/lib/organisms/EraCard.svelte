@@ -30,7 +30,7 @@
 
 <style>
     h2 {
-        font-size: var(--heading-h2);
+        font-size: clamp(1.5rem, 0.5rem + 5vw, var(--heading-h2));
         color: var(--color-text);
         font-family: larken;
     }
