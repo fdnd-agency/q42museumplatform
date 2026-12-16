@@ -2,6 +2,7 @@
     import Year from "$lib/atoms/Year.svelte";
     import EraCard from "$lib/organisms/EraCard.svelte";
     import { QuizQuestion } from "$lib/index.js";
+    import { QuizToggle } from "$lib/index.js";
     let { eras, checkedAnswer } = $props();
 </script>
 
@@ -18,15 +19,19 @@
                 <!-- Shows the question only if this era has one -->
                 {#if era.question}
                     <div class="quiz">
-                        <QuizQuestion
-                            question={era.question}
-                            number={index + 1}
-                            // Passes the checked answer only to the question it belongs to
-                            checkedKey={checkedAnswer?.questionId ===
-                            era.question.id
-                                ? checkedAnswer.chosenKey
-                                : ""}
-                        />
+                        <QuizToggle
+                            open={checkedAnswer?.questionId === era.question.id}
+                        >
+                            <QuizQuestion
+                                question={era.question}
+                                number={index + 1}
+                                // Passes the checked answer only to the question it belongs to
+                                checkedKey={checkedAnswer?.questionId ===
+                                era.question.id
+                                    ? checkedAnswer.chosenKey
+                                    : ""}
+                            />
+                        </QuizToggle>
                     </div>
                 {/if}
             </li>
@@ -67,6 +72,30 @@
         width: 100%;
     }
 
+    @media (prefers-color-scheme: light) {
+        ol {
+            --_line-color: hsl(var(--text-h), var(--text-s), 67%);
+        }
+    }
+
+    @media (max-width: 56rem) {
+        ol {
+            grid-template-columns: 3.5rem minmax(0, 1fr);
+            margin: 0;
+        }
+
+        .timeline {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+        }
+
+        .era,
+        .quiz {
+            grid-column: 2;
+            max-width: 40rem;
+            margin-inline: auto;
+        }
+    }
     @media (prefers-color-scheme: light) {
         .timeline {
             background-color: var(--color-primary);

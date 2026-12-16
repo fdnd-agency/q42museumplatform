@@ -30,7 +30,7 @@
 
 <style>
     h2 {
-        font-size: var(--heading-h2);
+        font-size: clamp(1.5rem, 0.5rem + 5vw, var(--heading-h2));
         color: var(--color-text);
         font-family: larken;
     }
@@ -59,6 +59,22 @@
         max-inline-size: 100%;
         block-size: auto;
     }
+
+    @media (max-width: 56rem) {
+    article {
+        max-width: none;
+    }
+
+    p,
+    blockquote {
+        margin-inline: 0;
+    }
+
+    img {
+        width: 100%;
+    }
+}
+
     @media (prefers-color-scheme: light) {
         h2,
         p,

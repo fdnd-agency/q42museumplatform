@@ -11,6 +11,12 @@
         font-family: larken;
     }
 
+    @media (max-width: 56rem) {
+        p {
+            font-size: var(--heading-h3);
+        }
+    }
+
     time {
         display: block;
         width: 2ch;
