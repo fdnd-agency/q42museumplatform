@@ -52,24 +52,36 @@
         border-top: 1px solid var(--_line-color);
     }
 
-    .era {
-        grid-column: 1;
-        width: 100%;
+    &:nth-child(even) .era {
+      grid-column: 3;
     }
 
+    &:nth-child(even) .quiz {
+      grid-column: 1;
+    }
+  }
+
+  .era {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .timeline {
+    grid-column: 2;
+    grid-row: 1;
+    background-color: var(--color-text);
+  }
+
+  .quiz {
+    grid-column: 3;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  @media (prefers-color-scheme: light) {
     .timeline {
-        grid-column: 2;
-        background-color: var(--color-text);
+      background-color: var(--color-primary);
     }
-
-    .quiz {
-        grid-column: 3;
-        width: 100%;
-    }
-
-    @media (prefers-color-scheme: light) {
-        .timeline {
-            background-color: var(--color-primary);
-        }
-    }
+  }
 </style>
