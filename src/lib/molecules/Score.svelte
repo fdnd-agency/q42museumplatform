@@ -14,7 +14,7 @@
         border-radius: 0.3rem;
 
         @media (prefers-color-scheme: light) {
-outline : 1.5px solid var(--color-quiz-answer-border-dark);```
+            outline : 1.5px solid var(--color-quiz-answer-border-dark);
         }
     }
 
