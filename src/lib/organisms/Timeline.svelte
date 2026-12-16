@@ -16,18 +16,21 @@
                 <div class="timeline">
                     <Year year={era.start_year} />
                 </div>
-                <!-- Toont de vraag alleen als dit tijdvak er een heeft -->
+                <!-- Shows the question only if this era has one -->
                 {#if era.question}
                     <div class="quiz">
-                        <QuizToggle open={checkedAnswer?.questionId === era.question.id}>                        <QuizQuestion
-                            question={era.question}
-                            number={index + 1}
-                            // Geeft het gecontroleerde antwoord alleen door aan de vraag waar het bij hoort
-                            checkedKey={checkedAnswer?.questionId ===
-                            era.question.id
-                                ? checkedAnswer.chosenKey
-                                : ""}
-                        />
+                        <QuizToggle
+                            open={checkedAnswer?.questionId === era.question.id}
+                        >
+                            <QuizQuestion
+                                question={era.question}
+                                number={index + 1}
+                                // Passes the checked answer only to the question it belongs to
+                                checkedKey={checkedAnswer?.questionId ===
+                                era.question.id
+                                    ? checkedAnswer.chosenKey
+                                    : ""}
+                            />
                         </QuizToggle>
                     </div>
                 {/if}
@@ -37,6 +40,14 @@
 </main>
 
 <style>
+    ol {
+        --_line-color: var(--color-border);
+        display: grid;
+        grid-template-columns: 1fr 5rem 1fr;
+        margin: var(--spacing-l);
+        list-style: none;
+    }
+
     li {
         display: grid;
         grid-template-columns: subgrid;
@@ -46,21 +57,14 @@
         border-top: 1px solid var(--_line-color);
     }
 
-    ol {
-        --_line-color: var(--color-border);
-        display: grid;
-        grid-template-columns: 1fr 5rem 1fr;
-        margin: var(--spacing-l);
-        list-style: none;
+    .era {
+        grid-column: 1;
+        width: 100%;
     }
 
     .timeline {
         grid-column: 2;
         background-color: var(--color-text);
-    }
-    .era {
-        grid-column: 1;
-        width: 100%;
     }
 
     .quiz {
@@ -74,22 +78,22 @@
         }
     }
 
-@media (max-width: 48rem) {
-    ol {
-        grid-template-columns: 3.5rem minmax(0, 1fr);        
-        margin: 0;
-    }
+    @media (max-width: 48rem) {
+        ol {
+            grid-template-columns: 3.5rem minmax(0, 1fr);
+            margin: 0;
+        }
 
-    .timeline {
-        grid-column: 1;
-        grid-row: 1 / span 2;
-    }
+        .timeline {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+        }
 
-    .era,
-    .quiz {
-        grid-column: 2;
+        .era,
+        .quiz {
+            grid-column: 2;
+        }
     }
-}
     @media (prefers-color-scheme: light) {
         .timeline {
             background-color: var(--color-primary);
