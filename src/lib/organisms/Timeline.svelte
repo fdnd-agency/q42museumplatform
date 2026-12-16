@@ -2,7 +2,7 @@
     import Year from "$lib/atoms/Year.svelte";
     import EraCard from "$lib/organisms/EraCard.svelte";
     import { QuizQuestion } from "$lib/index.js";
-    let { eras, checkedAnswer } = $props();
+    let { eras, checkedAnswer, onAnswerChange } = $props();
 </script>
 
 <main>
@@ -21,6 +21,7 @@
                         <QuizQuestion
                             question={era.question}
                             number={index + 1}
+                            {onAnswerChange}
                             // Passes the checked answer only to the question it belongs to
                             checkedKey={checkedAnswer?.questionId ===
                             era.question.id

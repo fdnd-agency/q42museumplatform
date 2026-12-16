@@ -1,6 +1,10 @@
+<script>
+    let { score = 0, total = 0 } = $props();
+</script>
+
 <div>
     <p>Score</p>
-    <p>0/5</p>
+    <p>{score}/{total}</p>
 </div>
 
 <style>

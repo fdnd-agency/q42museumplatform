@@ -2,7 +2,7 @@
 	import { QuizQuestion } from '$lib/index.js'
 
 	// Krijgt alle quizvragen binnen van +page.svelte, en het antwoord dat zonder javascript is gecontroleerd
-	let { questions, checkedAnswer } = $props()
+	let { questions, checkedAnswer, onAnswerChange } = $props()
 </script>
 
 <!-- Toont één QuizQuestion per vraag -->
@@ -12,6 +12,7 @@
 		<QuizQuestion
 			{question}
 			number={index + 1}
+			{onAnswerChange}
 			checkedKey={checkedAnswer?.questionId === question.id ? checkedAnswer.chosenKey : ''}
 		/>
 	{/each}

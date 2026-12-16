@@ -3,7 +3,7 @@
     import { tick } from "svelte";
 
     // Receives one question with its answers and explanation, the question number, and the letter that was checked without JavaScript
-    let { question, number, checkedKey = "" } = $props();
+    let { question, number, checkedKey = "", onAnswerChange } = $props();
 
     // Keeps track of the chosen letter, starts with the letter from the server and changes when you click Controleer with JavaScript
     let chosenKey = $derived(checkedKey);
@@ -35,6 +35,7 @@
         chosenKey = new FormData(event.currentTarget).get(
             `question-${question.id}`,
         );
+        onAnswerChange(question.id, chosenKey === correctKey);
 
         // Waits until the explanation is on the screen
         await tick();

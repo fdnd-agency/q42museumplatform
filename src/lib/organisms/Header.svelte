@@ -2,13 +2,14 @@
 	import Logo from '../atoms/Logo.svelte';
 	import NavLink from '../atoms/NavLink.svelte';
 	import Score from '../molecules/Score.svelte';
+	let { score, total } = $props();
 </script>
 
 <header>
 	<Logo />
 	<div>
 		<NavLink />
-		<Score />
+		<Score {score} {total} />
 	</div>
 </header>
 
