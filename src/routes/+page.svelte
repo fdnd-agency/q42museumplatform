@@ -5,9 +5,21 @@
 
 	let { data, form } = $props()
 	const { eras } = $derived(data)
+	let correctQuestionIds = $state([])
+	const totalQuestions = $derived(eras.filter((era) => era.question).length)
+
+	function updateScore(questionId, isCorrect) {
+		if (isCorrect) {
+			if (!correctQuestionIds.includes(questionId)) {
+				correctQuestionIds = [...correctQuestionIds, questionId]
+			}
+		} else {
+			correctQuestionIds = correctQuestionIds.filter((id) => id !== questionId)
+		}
+	}
 </script>
 
-<Header />
+<Header score={correctQuestionIds.length} total={totalQuestions} />
 <Hero />
 
-<Timeline {eras} checkedAnswer={form} />
+<Timeline {eras} checkedAnswer={form} onAnswerChange={updateScore} />

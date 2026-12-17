@@ -18,6 +18,9 @@
     --border-h: 195;
     --border-s: 25%;
     --border-l: 30%;
+    --border-light-h: 39;
+    --border-light-s: 51%;
+    --border-light-l: 67%;
     --button-hover-l: 16%;
     --neutral-h: 0;
     --neutral-s: 0%;
@@ -50,6 +53,7 @@
 
     --color-border-button: hsl(var(--border-button-h), var(--border-button-s), var(--border-button-l));
     --color-border: hsl(var(--border-h), var(--border-s), var(--border-l));
+    --color-border-light: hsl(var(--border-light-h), var(--border-light-s), var(--border-light-l));
     --color-button-hover: hsl(var(--border-h), var(--border-s), var(--button-hover-l));
 
     --color-white: hsl(var(--neutral-h), var(--neutral-s), var(--white-l));
@@ -72,7 +76,6 @@
     --color-incorrect-light: hsl(var(--incorrect-h), var(--incorrect-s), var(--incorrect-light-l));
 
     /* Typografie */
-    --heading-display: 2.5rem;
 
     --heading-h1: 3.815rem;
     --heading-h2: 3.052rem;
@@ -93,6 +96,9 @@
     --spacing-l: 32px;
     --spacing-xl: 48px;
     --spacing-xxl: 80px;
+
+    /* Space around the articles and the quiz on desktop, shrinks on small screens */
+    --spacing-content: clamp(var(--spacing-l), 5vw, var(--spacing-xxl));
 }
 
 @font-face {
@@ -137,4 +143,13 @@ body {
 	body {
 		background: var(--color-text);
 	}
+}
+
+.visually-hidden {
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
 }

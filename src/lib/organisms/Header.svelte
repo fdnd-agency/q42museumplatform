@@ -2,13 +2,14 @@
 	import Logo from '../atoms/Logo.svelte';
 	import NavLink from '../atoms/NavLink.svelte';
 	import Score from '../molecules/Score.svelte';
+	let { score, total } = $props();
 </script>
 
 <header>
 	<Logo />
 	<div>
 		<NavLink />
-		<Score />
+		<Score {score} {total} />
 	</div>
 </header>
 
@@ -36,7 +37,7 @@
 
 		@media (prefers-color-scheme: light) {
 			background-color: var(--color-text);
-			border-bottom: 2px solid hsl(39, 51%, 67%);
+			border-bottom: 2px solid var(--color-border-light);
 		}
 	}
 </style>

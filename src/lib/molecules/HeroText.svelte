@@ -7,7 +7,7 @@
 <style>
     h1 {
         max-width: 400px;
-        font-size: clamp(1.75rem, 8cqw, var(--heading-display));
+        font-size: clamp(1.75rem, 8cqw, var(--heading-h1));
     }
 
 	p {

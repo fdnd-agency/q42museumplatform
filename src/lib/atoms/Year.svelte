@@ -2,13 +2,19 @@
     let { year } = $props();
 </script>
 
-<h3><time>{year}</time></h3>
+<p aria-hidden="true"><time>{year}</time></p>
 
 <style>
-    h3 {
+    p {
         font-size: var(--heading-year);
         background-color: transparent;
         font-family: larken;
+    }
+
+    @media (max-width: 56rem) {
+        p {
+            font-size: var(--heading-h3);
+        }
     }
 
     time {
@@ -22,6 +28,13 @@
         background-color: transparent;
         margin-top: var(--spacing-xs);
     }
+
+    @media (width > 56rem) {
+        time {
+            margin-top: var(--spacing-l);
+        }
+    }
+
     @media (prefers-color-scheme: light) {
         time {
             color: var(--color-text);

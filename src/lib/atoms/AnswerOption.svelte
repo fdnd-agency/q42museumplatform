@@ -2,9 +2,9 @@
     let { name, key, answer, result = "" } = $props();
 </script>
 
-<!-- Krijgt de class correct of incorrect als dit het gecontroleerde antwoord is -->
+<!-- Gets the class correct or incorrect if this is the checked answer -->
 <label class={result}>
-    <!-- Blijft aangevinkt na het herladen zonder javascript, als dit het gecontroleerde antwoord is -->
+    <!-- Stays checked after a reload without JavaScript, if this is the checked answer -->
     <input type="radio" {name} value={key} required checked={result !== ""} />
     <span>{key}</span>
     {answer}
@@ -12,7 +12,7 @@
 
 <style>
     label {
-        /*kleuren voor dark mode */
+        /* Colors for dark mode */
         --_border-color: var(--color-text);
         --_selected-background: var(--color-text);
         --_selected-color: var(--color-primary);
@@ -81,7 +81,7 @@
         opacity: 0;
     }
 
-    /*kleuren voor light mode */
+    /* Colors for light mode */
     @media (prefers-color-scheme: light) {
         label {
             --_border-color: var(--color-primary);
