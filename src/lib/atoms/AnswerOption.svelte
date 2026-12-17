@@ -81,6 +81,23 @@
         opacity: 0;
     }
 
+    /* Shows the answers one by one when the quiz opens on mobile, sibling-index() gives each next answer a longer delay */
+    @media (max-width: 56rem) and (prefers-reduced-motion: no-preference) {
+        label {
+            animation: spark 400ms ease-out backwards;
+            animation-delay: calc(sibling-index() * 70ms);
+        }
+    }
+
+    /* Drops the answer into place while its border lights up */
+    @keyframes spark {
+        from {
+            opacity: 0;
+            translate: 0 -0.75rem;
+            border-color: var(--color-accent);
+        }
+    }
+
     /* Colors for light mode */
     @media (prefers-color-scheme: light) {
         label {

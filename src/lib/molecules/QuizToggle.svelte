@@ -87,6 +87,13 @@
         }
     }
 
+    /* Removes the closed quiz on mobile, so the animation of the answers starts again every time it opens */
+    @media (max-width: 56rem) {
+        details:not([open])::details-content {
+            display: none;
+        }
+    }
+
     /* Keeps the quiz open on desktop and hides the button, only in browsers that support ::details-content */
     @supports selector(::details-content) {
         @media (width > 56rem) {
